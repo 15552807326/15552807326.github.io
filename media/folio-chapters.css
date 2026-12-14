@@ -1,0 +1,306 @@
+/* Shared baseline and folios for the longer chapters. */
+#top .shell, #top .atlas-cap-inner, #research>.shell {width:var(--folio-measure);max-width:1360px;margin-inline:auto}
+#top {--folio-space:clamp(64px,6.7vw,108px);--atlas-dim:#aeb8c8;--atlas-line:#27303b}
+#main-content,#research-summary,#research,#experience,#honors,#recognition {padding-block:var(--folio-space);border:0}
+#top :is(.hero-education-heading,.section-heading,.recognition-heading) h2 {
+  color:var(--folio-ink);font-size:clamp(42px,4.5vw,70px);font-weight:560;line-height:1.18;letter-spacing:-.035em;
+  margin:14px 0 0;text-wrap:balance;max-width:none
+}
+#top .section-heading>p {font-size:clamp(16px,1.2vw,18px);line-height:1.8;color:var(--folio-paper);text-wrap:pretty}
+#top :is(.section-label,.kicker,.eyebrow,.recognition-group-heading p) {
+  display:flex;gap:13px;align-items:center;color:#99bfe7;font:500 12px/1.55 var(--folio-mono);letter-spacing:.135em;
+  margin:0;text-transform:uppercase;
+}
+#top :is(.section-label,.kicker,.eyebrow)::before {content:"";height:1px;width:29px;background:currentColor}
+#top .folio-term {display:inline-block;max-width:100%;text-wrap:balance}
+#top :is(.section-heading,.recognition-heading) {margin-bottom:clamp(30px,3.3vw,54px)}
+#top #recognition .recognition-heading{display:block;width:100%}
+#top .atlas-header::after {
+  content:"";position:absolute;bottom:-1px;left:0;width:100%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,#6088c2,#bde4ff);transform:scaleX(var(--folio-progress,0));transform-origin:left
+}
+.folio-jump[hidden],.atlas-header:has(.folio-jump:not([hidden])) .folio-email{display:none}
+.folio-jump:not([hidden]){display:flex;align-items:center;position:relative;margin:0;color:#abd1ff;flex:none}
+.folio-jump select {appearance:none;-webkit-appearance:none;background:none;cursor:pointer;color:inherit;
+  font:500 13px/1.4 inherit;font-family:inherit;font-size:13px;border:0;padding:0 20px 0 4px;height:44px}
+.folio-jump select:focus-visible{outline:1px solid var(--folio-blue);outline-offset:1px}
+.folio-jump option{color:#edf4ff;background:#070d15}
+.folio-jump svg{position:absolute;right:0;pointer-events:none;width:16px;height:16px}
+@media(max-width:1040px) and (min-width:921px){
+  .atlas-header:has(.folio-jump:not([hidden])){gap:14px}
+  .atlas-header:has(.folio-jump:not([hidden])) #atlas-primary-links {gap:1.15vw}
+}
+@media(max-width:920px){
+  .folio-jump:not([hidden]) {margin-left:auto}
+}
+@media(max-width:400px){
+  .atlas-header:has(.folio-jump:not([hidden])){gap:8px}
+  .folio-jump select{font-size:12px;padding-left:0;padding-right:16px}
+}
+@media(max-width:360px){
+  .atlas-header:has(.folio-jump:not([hidden])) .atlas-brand span{display:none}
+}
+/* Identity: keep the portrait separate from the timeline, and the technical
+   summary in the reading column rather than inside an inset dashboard card. */
+#main-content .profile-card {align-self:start}
+#main-content .portrait-wrap {border:0;border-radius:6px;max-height:324px;max-width:260px}
+#top #main-content .eyebrow {margin:24px 0 0}
+#main-content .atlas-profile-name {font-size:clamp(32px,3vw,44px);font-weight:570;margin:10px 0 9px}
+#main-content .role {margin:0 0 18px;font-size:14px;color:#bac4d3}
+#main-content .contact-list {margin:0;gap:0}
+#main-content .contact-list :is(a,.contact-item) {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:53px;padding:11px 0;
+  border-color:var(--folio-line)
+}
+#main-content .contact-list span {font-family:var(--folio-mono);letter-spacing:.06em;color:#99b5d3}
+#main-content .contact-list strong{font-weight:450;font-size:13px;color:#e1e7f1}
+#main-content .contact-list a:hover{background:none}
+#main-content .contact-list a:hover strong{color:var(--folio-blue)}
+#top #main-content .hero-education-heading h2{font-size:clamp(34px,3.5vw,56px)}
+#main-content .hero-education-heading{margin-bottom:26px}
+#main-content .hero-education-list {border:none;border-top:1px solid var(--folio-line)}
+#main-content .hero-education-item {align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--folio-line)}
+#main-content .education-index {font:400 14px/1.5 var(--folio-mono);color:var(--folio-blue)}
+#main-content .hero-education-item time {font:400 14px/1.5 var(--folio-mono);letter-spacing:-.015em;color:#aebcd0}
+#main-content .hero-education-item h3{font-size:clamp(18px,1.38vw,22px);letter-spacing:-.015em;font-weight:530;text-wrap:pretty}
+#main-content .hero-education-item p{margin-top:5px;line-height:1.68}
+#main-content .hero-summary {margin:34px 0 0;padding:0;border:0;background:none}
+#main-content .hero-summary p:last-child {color:#c0c9d6;line-height:1.98;margin:15px 0 0;font-size:clamp(15px,1.16vw,18px)}
+#research-summary {border-top:1px solid var(--folio-line)}
+#research-summary #research-summary-heading {font-size:clamp(35px,3.5vw,55px);margin-bottom:20px;line-height:1.25}
+#research-summary .research-film-player{position:relative;border-radius:10px;box-shadow:0 0 70px #477dc010;border-color:#3a4657}
+#research-summary .folio-play:not([hidden]){
+  position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:linear-gradient(90deg,#01050e28,transparent);
+  width:100%;height:100%;cursor:pointer;color:#f8fbff
+}
+#research-summary .folio-play:focus-visible{outline-offset:-5px}
+#research-summary .folio-play svg {
+  box-sizing:content-box;width:clamp(26px,2.5vw,39px);height:auto;
+  padding:clamp(15px,1.6vw,25px);border-radius:50%;border:1px solid #deefff9c;
+  background:linear-gradient(125deg,#cadaee33,#2e445c2b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 3px 48px #0004,inset 0 1px 1px #ffffff3d
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  #research-summary .folio-play svg {transition:transform .35s ease,background-color .35s}
+  #research-summary .folio-play:hover svg {transform:scale(1.075);background-color:#8ebaf12e}
+}
+#research-summary .research-film-caption{margin-top:15px}
+#research-summary .research-film-links a{padding-block:10px;color:var(--folio-blue)}
+#capabilities.atlas-capabilities {padding:clamp(24px,2.8vw,40px) 0;border-color:var(--folio-line);background:#040608}
+#capabilities .atlas-cap-heading h2{font-weight:530;letter-spacing:-.02em}
+#capabilities .atlas-cap-heading p,#capabilities .atlas-cap-text small{color:var(--folio-paper)}
+#capabilities .atlas-cap-route {border-color:#253343}
+#capabilities .atlas-cap-route :is(i,.atlas-cap-no){color:var(--folio-blue)}
+@media(min-width:861px){
+  #main-content {display:grid;grid-template-columns:minmax(236px,.31fr) minmax(0,1fr);gap:clamp(55px,8.6vw,145px)}
+  #main-content .hero-education-item {grid-template-columns:34px minmax(138px,20%) minmax(0,1fr)}
+}
+@media(min-width:900px){
+  #research-summary .section-heading{margin-bottom:0}
+}
+/* Research index & plates */
+#research>.shell>.section-heading {gap:0 clamp(28px,5vw,84px);align-items:end}
+#research>.shell>.section-heading>p {max-width:29em;text-wrap:balance}
+#research .atlas-research-index {border:0;gap:clamp(10px,2vw,28px);margin-top:clamp(32px,3.5vw,52px)}
+#research .atlas-research-index a {
+  padding:17px 0 20px;background:none;border:0;border-top:1px solid #3c4a5e;gap:14px;
+  transition:border-color .22s,color .22s
+}
+#research .atlas-ch-meta>span{font:400 13px/1.3 var(--folio-mono);color:#8ca8cc}
+#research .atlas-ch-meta svg{color:#a0c9fd;width:47px;height:29px}
+#research .atlas-ch-label{font-size:clamp(16px,1.32vw,21px);letter-spacing:0;color:#e1e9f6}
+#research .atlas-ch-label i{color:#8599b2}
+#research .atlas-research-index a:is(:hover,:focus-visible) {border-color:#add5ff}
+#research .atlas-research-index a:is(:hover,:focus-visible) .atlas-ch-label{color:#a9d3ff}
+#research .direction-copy {border-color:var(--folio-line);padding-top:clamp(24px,3.2vw,46px)}
+#research .direction-copy .direction-meta{margin-bottom:19px}
+#research .direction-meta>span{color:var(--folio-blue);font:500 14px/1 var(--folio-mono)}
+#research .direction-meta strong{letter-spacing:.05em;font-weight:450;font-size:14px;color:#b4c6de}
+#research .direction-card .direction-copy h3{
+  color:#edf2fc;max-width:none;font-size:clamp(32px,3.22vw,52px);font-weight:550;letter-spacing:-.035em;line-height:1.28
+}
+#research .direction-copy>p {line-height:1.85;color:#c5cdda}
+#research .direction-value {border:0;border-left:1px solid #6d8ebe;color:#c1cfe0;padding-left:18px}
+#research .direction-value span {color:#9dcaff;font-size:12px}
+#research .direction-value .atlas-evidence-jump {text-decoration:none;color:#abd0ff;gap:8px;font-size:14px}
+#research .direction-value .atlas-evidence-jump:hover{text-decoration:underline}
+#research .direction-gallery figure {background:#06090d;border:1px solid #29303b;border-radius:7px}
+#research .direction-gallery figcaption {background:transparent;align-items:baseline}
+#research .direction-gallery figcaption>span:first-child {color:var(--folio-blue);font-family:var(--folio-mono)}
+#research .direction-caption-text {color:#dce4ef;font-weight:480}
+#research .direction-caption-text small{font-weight:400;color:#a6adba}
+#research .solver-research-notes>div {background:#070a0f;border-radius:7px;border-color:var(--folio-line)}
+#research .solver-note-number{color:var(--folio-blue)}
+/* There is a real button in each of the first two plates; the other three
+   projects keep their native disclosures and can grow with the text. */
+#experience .experience-item:has(.project-concept) {
+  border:1px solid #a5c5f02e;border-radius:12px;background:#04060a;
+  margin:0 0 clamp(20px,2.15vw,36px);padding:clamp(29px,3.5vw,60px);
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)
+}
+#experience .experience-item .project-concept {background:#030509}
+#experience .experience-item:has(.project-concept) .experience-meta {grid-template-columns:auto minmax(0,1fr);gap:5px 19px}
+#experience .experience-item:has(.project-concept) .experience-meta>span {
+  color:#aecaf0;font:italic 400 clamp(39px,3.8vw,64px)/1 "Baskerville",Georgia,serif;letter-spacing:-.045em
+}
+#experience .experience-item:has(.project-concept) .experience-meta time {font:13px/1.5 var(--folio-mono);color:#d7e1f2}
+#experience .experience-item:has(.project-concept) .experience-meta p {font-size:13px;line-height:1.65;color:#bfc8d7}
+#experience .experience-item:has(.project-concept) .experience-title-row h3 {
+  font-size:clamp(29px,2.63vw,42px);line-height:1.31;font-weight:560;letter-spacing:-.02em;text-wrap:initial
+}
+#experience .experience-title-row>span{color:#add0f7;font-weight:480;padding-left:0;font-size:14px;letter-spacing:.025em}
+#experience .experience-title-row>span::before{display:none}
+#experience .experience-title-row{gap:16px}
+#experience .experience-item:has(.project-concept) .experience-copy>p {line-height:1.85;color:#c6cfdd;margin-top:18px}
+#experience .experience-item .experience-tags span{color:#aebdd1;font-size:12px}
+#experience .project-details>summary{background:#131a25bc;color:#e1e9f6;border-color:#6d839a75}
+#experience .project-video-trigger{
+  border-color:#d9e0ea94;box-shadow:inset 0 1px 1px #ffffff45,0 6px 28px -14px #bccdee66;
+  background:linear-gradient(118deg,#555962 0%,#343c48 34%,#525961 62%,#343940 85%,#52585f);
+  font-size:14px;gap:14px;letter-spacing:.025em
+}
+#experience .project-video-trigger:hover{border-color:#e3ebf8;box-shadow:0 4px 28px -7px #bbdbff70}
+#experience .project-video-dialog{background:#070a10;border-color:#465267;border-radius:13px}
+#experience .project-video-player{border-radius:5px}
+@media(min-width:861px){
+  #experience .experience-item:has(.project-concept) {min-height:clamp(580px,46.5vw,736px)}
+  #experience .experience-item:has(.project-concept) .project-concept img {
+    height:100%;object-fit:cover;object-position:60% 20%;mask-image:none;-webkit-mask-image:none
+  }
+  #experience .experience-item:has(.project-concept) .project-concept:after {
+    background:linear-gradient(90deg,#020406ef 0%,#040609bb 28%,#03050933 51%,transparent 73%),
+      linear-gradient(0deg,#020406f7 0%,#02040650 28%,transparent 56%);
+  }
+}
+#publications {padding-bottom:var(--folio-space)}
+#publications .outputs-heading.pressure-study-cover{--ps-gutter:var(--folio-inset);margin-bottom:clamp(29px,4vw,60px);border-color:var(--folio-line)}
+#publications .pressure-study-cover .ps-copy h2{color:#f2f6fc;font-size:clamp(54px,6.3vw,98px);font-weight:550;letter-spacing:-.05em}
+#publications .pressure-study-cover .ps-copy>p{color:#c6d3e4;font-size:clamp(16px,1.22vw,20px)}
+/* A pair of brass engravings, followed by quieter paired entries. */
+#honors {border-top:1px solid var(--folio-line)}
+#honors .honors-grid {gap:0 clamp(22px,3.2vw,50px)}
+#honors .honors-grid li {
+  position:relative;isolation:isolate;border:0;border-top:1px solid #29303a;border-radius:0;
+  padding:32px 0;background:none;box-shadow:none;min-height:0
+}
+#honors .honors-grid li:is(.honor-scholarship,.honor-national-gold) {
+  overflow:hidden;display:block;position:relative;margin-bottom:36px;
+  padding:clamp(30px,3vw,52px);border:1px solid #a991614f;border-radius:10px;
+  background:radial-gradient(ellipse at 95% -15%,#81562c44,transparent 67%),linear-gradient(146deg,#1c1a17,#0e0e0f 78%);
+}
+#honors .honors-grid li:is(.honor-scholarship,.honor-national-gold)::after{
+  content:"";position:absolute;right:-25%;top:-50%;width:78%;aspect-ratio:48/44;
+  background:url('/media/folio-engraving.svg') center/contain no-repeat;z-index:-1;
+  opacity:.7;mask-image:linear-gradient(220deg,#000 42%,transparent 76%);pointer-events:none;
+}
+#honors .honors-grid li.honor-scholarship::after{top:auto;right:-26%;bottom:-42%;width:90%;mask-image:linear-gradient(318deg,#000 35%,transparent 75%)}
+#honors .honors-grid li .honor-index,#honors .honors-grid li:is(.honor-scholarship,.honor-national-gold) .honor-index{
+  float:left;margin:0 16px 0 0;padding-right:16px;border-right:1px solid #7e838e6b;
+  color:#a3bddd;font:13px/1.5 var(--folio-mono);letter-spacing:.04em
+}
+#honors .honors-grid li:is(.honor-national-gold,.honor-scholarship) .honor-index {color:#e5ca9c}
+#honors .honors-grid .honor-meta {margin:0;color:#aab6c7;font-size:13px;line-height:1.5}
+#honors .honors-grid li:is(.honor-national-gold,.honor-scholarship) .honor-meta{color:#d0c7b9}
+#honors .honors-grid li .honor-copy h3{clear:both;line-height:1.46;letter-spacing:-.018em;font-weight:520;text-wrap:pretty}
+#honors .honors-grid li:not(.honor-scholarship,.honor-national-gold) .honor-copy h3 {margin:19px 0 13px;text-wrap:balance}
+#honors .honors-grid li .honor-copy h3 mark{white-space:nowrap}
+#honors .honors-grid li:is(.honor-national-gold,.honor-scholarship) .honor-copy h3{text-wrap:balance}
+#honors .honors-grid li .honor-copy>p:not(.honor-meta){color:#b5bfce;font-size:15px;line-height:1.85;max-width:48em}
+#honors .honors-grid li:is(.honor-scholarship,.honor-national-gold) .honor-copy h3 mark {
+  font-size:clamp(38px,3.7vw,58px);font-weight:570;color:#f1d49e;letter-spacing:-.035em;line-height:1.3;
+  background:linear-gradient(118deg,#ffebc3,#d9b271 50%,#fff0cc);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;
+}
+#honors .honors-grid li.honor-scholarship .honor-copy h3{margin-top:clamp(46px,5vw,78px)}
+#honors .honor-scholarship .honor-degree{font-size:22px;margin:14px 0 0 -.45em}
+#honors .honors-grid li.honor-national-gold .honor-copy h3{font-size:clamp(19px,1.5vw,24px);margin:30px 0 17px}
+#honors .honors-grid li:last-child{display:block}
+#recognition {border-top:1px solid var(--folio-line)}
+#recognition .recognition-primary,#recognition .recognition-evidence-card {background:#070a0e;border-color:#27303b;border-radius:8px}
+#recognition .recognition-group-heading{border-color:var(--folio-line)}
+#recognition .recognition-primary-copy,#recognition .recognition-evidence-copy{padding:clamp(19px,2vw,32px)}
+#recognition .recognition-evidence-copy h4{font-size:clamp(18px,1.4vw,23px);font-weight:540;letter-spacing:0;text-wrap:pretty}
+#recognition .recognition-callout h3 {font-weight:540;text-wrap:balance}
+#recognition .recognition-evidence-copy p{color:var(--folio-paper)}
+#top footer .footer-inner {padding:34px 0;color:#9facbf}
+#top footer a {color:var(--folio-blue)}
+@media(max-width:860px){
+  #main-content {grid-template-columns:1fr;gap:44px}
+  #main-content .profile-card {
+    display:grid;grid-template-columns:clamp(88px,23vw,165px) 1fr;column-gap:clamp(16px,4.5vw,32px);
+    grid-template-rows:auto auto auto auto;max-width:none;width:100%;align-items:center
+  }
+  #main-content .portrait-wrap {grid-area:1/1/4/2;width:100%;align-self:start;aspect-ratio:4/5;margin:0}
+  #top #main-content .eyebrow{margin:0;align-self:end}
+  #main-content .atlas-profile-name {margin:3px 0;line-height:1.15}
+  #main-content .role {align-self:start;font-size:13px;line-height:1.5;margin:0;text-wrap:balance}
+  #main-content .contact-list {grid-column:1/-1;width:100%;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+  #main-content .contact-list :is(a,.contact-item){min-height:48px;padding-block:8px}
+  #main-content .hero-education-heading {margin-bottom:22px}
+  #experience .experience-item:has(.project-concept){display:flex;flex-direction:column;gap:0;min-height:0;padding:26px}
+  #experience .experience-item:has(.project-concept) .experience-meta{align-self:stretch;gap:4px 12px;width:auto;margin:0}
+  #experience .experience-item:has(.project-concept) .experience-meta>span {font-size:35px}
+  #experience .experience-item:has(.project-concept) .experience-meta time,
+  #experience .experience-item:has(.project-concept) .experience-meta p {font-size:12px;line-height:1.5;grid-column:2}
+  #experience .experience-item:has(.project-concept) .project-concept {inset:0;background:#04060a}
+  #experience .experience-item:has(.project-concept) .project-concept img {
+    position:absolute;top:55px;height:clamp(238px,57vw,440px);object-fit:cover;object-position:64% center;
+    -webkit-mask-image:linear-gradient(transparent,black 19%,black 58%,transparent 100%);
+    mask-image:linear-gradient(transparent,black 19%,black 58%,transparent 100%)
+  }
+  #experience .experience-item:has(.project-concept) .project-concept::after{background:linear-gradient(#03050985,transparent 115px)}
+  #experience .experience-item:has(.project-concept) .experience-copy {margin:0;align-self:stretch;padding-top:clamp(187px,43vw,342px)}
+  #experience .experience-item:has(.project-concept) .experience-title-row h3 {font-size:clamp(25px,4.7vw,34px)}
+  #experience .experience-title-row{gap:10px}
+  #experience .experience-item:has(.project-concept) .experience-copy>p {margin:14px 0 0;font-size:15px}
+  #honors .honors-grid li:is(.honor-national-gold,.honor-scholarship){margin-bottom:18px}
+  #honors .honors-grid li.honor-scholarship .honor-copy h3 {margin:32px 0 6px}
+  #honors .honors-grid li.honor-scholarship::after{bottom:auto;top:-28%;right:-30%;mask-image:linear-gradient(237deg,black,transparent 67%)}
+}
+@media(max-width:700px){
+  #top {--folio-space:52px}
+  #top :is(.hero-education-heading,.section-heading,.recognition-heading) h2 {font-size:clamp(33px,9.2vw,47px);margin:10px 0 0}
+  #top :is(.section-label,.kicker,.eyebrow,.recognition-group-heading p) {font-size:11px;letter-spacing:.1em;gap:10px}
+  #top :is(.section-label,.kicker,.eyebrow)::before{width:21px}
+  #top .section-heading>p {font-size:15px;line-height:1.8;margin-top:16px}
+  #main-content .contact-list{display:block}
+  #main-content .contact-list :is(a,.contact-item) {min-height:44px;padding-block:7px;column-gap:6px}
+  #main-content .contact-list strong{font-size:13px}
+  #main-content .hero-education-item {display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 12px;padding:17px 0}
+  #main-content .hero-education-item time{font-size:13px}
+  #main-content .hero-education-item>div{grid-column:2}
+  #main-content .hero-education-item p{font-size:14px}
+  #main-content .hero-summary p:last-child{line-height:1.88}
+  #top #research-summary-heading {font-size:clamp(27px,7.6vw,39px);margin-bottom:0}
+  #research-summary .research-film-caption {display:flex;flex-wrap:wrap;gap:12px}
+  #research-summary .research-film-links {gap:20px}
+  #research .atlas-research-index {display:flex;flex-direction:column;gap:0;margin:23px 0 0}
+  #research .atlas-research-index a {display:grid;grid-template-columns:78px 1fr;align-items:center;padding:8px 0;gap:20px;min-height:52px;border-color:var(--folio-line)}
+  #research .atlas-ch-meta svg {width:39px}
+  #research .atlas-ch-label{font-size:16px}
+  #research .direction-card .direction-copy h3 {font-size:clamp(26px,7.55vw,38px);margin-bottom:17px}
+  #research .direction-copy>p {font-size:15.5px}
+  #research .direction-value {font-size:15px;padding-left:14px}
+  #research .direction-gallery figcaption{gap:11px}
+  #publications .pressure-study-cover .ps-copy h2 {font-size:clamp(38px,11vw,64px);margin-block:12px 14px}
+  #publications .pressure-study-cover .ps-copy>p {font-size:15px}
+  #experience .experience-item:has(.project-concept) {padding:22px 19px 26px}
+  #experience .experience-item:has(.project-concept) .experience-meta p{font-size:11px}
+  #experience .experience-item:has(.project-concept) .experience-title-row h3{font-size:clamp(21px,6vw,29px)}
+  #experience .experience-item:has(.project-concept) .experience-tags {gap:7px 6px}
+  #experience .experience-item .experience-tags span{font-size:11px}
+  #honors .honors-grid li{padding-block:24px}
+  #honors .honors-grid li:is(.honor-national-gold,.honor-scholarship){padding:26px 22px}
+  #honors .honors-grid li .honor-copy h3{margin-top:17px}
+  #honors .honors-grid li.honor-scholarship .honor-degree {font-size:19px;margin-top:9px}
+  #honors .honors-grid li .honor-copy>p:not(.honor-meta){font-size:14px}
+  #honors .honors-grid .honor-meta{font-size:12px}
+  #honors .honors-grid li:is(.honor-scholarship,.honor-national-gold) .honor-copy h3 mark {font-size:clamp(33px,9.5vw,47px)}
+  #honors .honors-grid li.honor-national-gold::after{top:-20%}
+  #recognition .recognition-heading h2{font-size:clamp(28px,8.7vw,44px)}
+  #recognition .recognition-primary-copy h3{font-size:22px}
+  #top footer .footer-inner {gap:14px;align-items:flex-start}
+}
+@media(forced-colors:active){
+  #honors .honors-grid li:is(.honor-scholarship,.honor-national-gold) .honor-copy h3 mark{-webkit-text-fill-color:CanvasText}
+  #experience .experience-item:has(.project-concept) .experience-copy {padding-top:12px}
+}

@@ -1,0 +1,215 @@
+/* Slipstream / opening plate. All of the optical layers share the same crop. */
+:root {
+  --folio-ink:#f3f6fa; --folio-paper:#b2bdce; --folio-blue:#9dcaff;
+  --folio-line:rgba(166,191,223,.21);
+  --folio-inset:max(6.25vw,calc((100vw - 1360px)/2));
+  --folio-measure:min(87.5vw,1360px);
+  --folio-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --atlas-fixed:72px;
+}
+html, body, #top {background:#000}
+.site-header.atlas-header {
+  padding:0 var(--folio-inset); background:#010204d9; border-bottom:1px solid #a4bbda1c;
+  gap:clamp(16px,3vw,62px); backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);
+}
+.site-header .atlas-brand {gap:11px;font-size:19px;font-weight:590;letter-spacing:.045em}
+.atlas-brand svg {width:39px;height:32px;color:#b5d5ff;overflow:visible}
+.atlas-header #atlas-primary-links {gap:clamp(12px,2.1vw,42px);margin:auto}
+.atlas-header #atlas-primary-links a {font-size:14px;font-weight:440;padding-inline:0;letter-spacing:.015em;color:#bfc5cf}
+.atlas-header #atlas-primary-links a[aria-current=location] {color:#c7e2ff}
+.atlas-header #atlas-primary-links a[aria-current=location]::after {
+  left:0;bottom:-1px;height:1px;width:100%;background:var(--folio-blue);box-shadow:0 0 10px #84b9fc66
+}
+.atlas-header .folio-email {
+  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:9px;font-size:13px;line-height:1;
+  padding:0 17px;color:#e3e9f1;border-radius:99px;border:1px solid #ffffff38;min-height:38px;
+  text-decoration:none;transition:border-color .25s,background .25s
+}
+.folio-email svg{width:16px;height:16px}
+.folio-email:hover{background:#b0d4ff12;border-color:#a5ceff}
+#pro-intro.atlas-hero {
+  --cover-edge:var(--folio-inset);--cover-gold:var(--folio-blue);
+  --cover-mono:var(--folio-mono);--cover-ink:var(--folio-ink);
+}
+#pro-intro .atlas-hero-plate {
+  background:radial-gradient(ellipse 49% 70% at 78% 43%,#122440 0%,#08111f 42%,#02050a 73%,transparent 100%),#000;
+}
+#pro-intro .atlas-hero-plate::before {
+  z-index:1;background:linear-gradient(0deg,#000 0%,#000a 5%,transparent 22%),
+    linear-gradient(180deg,#0008 0%,transparent 20%);pointer-events:none;
+}
+#pro-intro .atlas-hero-inner, #pro-intro .atlas-index-inner {width:var(--folio-measure)}
+#pro-intro .atlas-hero-inner {
+  min-height:clamp(595px,calc(100svh - var(--atlas-fixed) - 133px),920px);
+  padding-block:clamp(64px,8svh,122px) clamp(82px,10svh,135px);
+}
+#pro-intro .atlas-hero-copy {max-width:54%;position:relative}
+#pro-intro .atlas-affiliation {
+  font-size:clamp(14px,1.08vw,17px);letter-spacing:.052em;color:#bbc8dc;display:flex;align-items:center;margin:0 0 clamp(22px,2vw,33px)
+}
+#pro-intro .atlas-affiliation::before {content:"";width:32px;height:1px;margin-right:14px;background:#9bcfff}
+#pro-intro .atlas-affiliation span{margin:0 .7em;color:#7297bf}
+#pro-intro .atlas-identity{display:flex;align-items:baseline;gap:clamp(18px,1.9vw,32px);flex-wrap:nowrap}
+#pro-intro .atlas-identity h1 {
+  font-size:clamp(84px,7.7vw,128px);font-weight:580;letter-spacing:-.055em;line-height:1.12;
+  color:#f6f8fc;margin:0 0 0 -.052em;text-wrap:nowrap
+}
+#pro-intro .atlas-signature {
+  color:#b4d1f1;transform:translateY(-.11em);font-family:"Baskerville","Iowan Old Style",Georgia,serif;
+  font-size:clamp(31px,3.1vw,51px);letter-spacing:-.042em;font-weight:400
+}
+#pro-intro .atlas-theme {
+  margin-top:clamp(24px,2.4vw,42px);font-size:clamp(24px,2.11vw,36px);line-height:1.49;
+  color:#dce2ea;font-weight:440;letter-spacing:.012em
+}
+#pro-intro .atlas-cover-actions {margin-top:clamp(31px,3vw,52px);gap:15px}
+#pro-intro .atlas-cover-actions :is(a,button) {
+  min-height:50px;font-size:15px;padding:0 23px;gap:10px;font-weight:530;letter-spacing:.01em
+}
+#pro-intro .atlas-cover-film {
+  color:#071018!important;background:linear-gradient(116deg,#f4f9ff 6%,#c9e1ff 100%);border-color:#f3faff99;
+  box-shadow:inset 0 1px 0 #fff,0 7px 36px -12px #86baff44;
+}
+#pro-intro .atlas-cover-film svg {width:19px;height:19px;margin-left:-4px}
+#pro-intro .atlas-cover-model {color:#e5ebf3;background:#0e141c8c;border:1px solid #879db65c}
+#pro-intro .atlas-cover-model svg{width:18px;height:18px;color:#b9d1ef}
+#pro-intro .wing-study-surface {
+  inset:0 0 0 26%;--ruler-top:8%;--ruler-end:88%;--read-y:66%;isolation:isolate;mix-blend-mode:screen;
+  mask-image:linear-gradient(90deg,transparent,#000 14%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);
+}
+#pro-intro .wing-study-surface img {
+  mask-image:none;-webkit-mask-image:none;object-position:21% center;mix-blend-mode:screen;
+}
+#pro-intro .wing-study-surface img:first-child {clip-path:inset(0 0 0 var(--wing-split))}
+#pro-intro .wing-study-lines {filter:hue-rotate(24deg) saturate(1.65) brightness(1.03);opacity:.96}
+#pro-intro .wing-study-rule::before {
+  content:"";position:absolute;inset:12% -3px 4%;opacity:.6;
+  background:repeating-linear-gradient(0deg,transparent 0 17px,#d0e7ffa1 17px 18px);
+  mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent)
+}
+#pro-intro .wing-study-surface::after {content:"";position:absolute;inset:80% 0 0;background:linear-gradient(transparent,#000c);pointer-events:none}
+#pro-intro .wing-study-instrument {z-index:1}
+#pro-intro #wing-study-split {z-index:2}
+#pro-intro .folio-current {pointer-events:none;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#pro-intro .wing-study-rule {background:linear-gradient(transparent,#c4e3ff9c 24%,#eef9ff 62%,#bfdfffb0 79%,transparent);box-shadow:none}
+#pro-intro .wing-study-grip {
+  width:48px;height:48px;left:clamp(24px,var(--wing-split),calc(100% - 24px));border-radius:50%;
+  background:linear-gradient(140deg,#1c324bbd,#08111cef);border:1px solid #cce5ffad;
+  box-shadow:inset 0 1px 4px #b1def51f,0 0 0 5px #9cceff0c,0 6px 35px #081c39cc;
+  color:white;backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s;
+}
+.wing-study-grip svg {width:28px;height:20px}
+#pro-intro .wing-study-surface:has(input:is(:focus-visible,:hover,:active)) .wing-study-grip {
+  border-color:#fff;box-shadow:0 0 0 6px #95c9ff1c,0 0 28px #598eff66
+}
+#pro-intro .wing-study-legend {
+  left:auto;right:0;bottom:29px;display:flex;align-items:center;gap:10px;background:none;padding:0;
+  font-size:13px;line-height:1.5;letter-spacing:.055em;color:#b6c1cf;text-shadow:0 1px 7px #000
+}
+#pro-intro .wing-study-legend svg {width:23px;height:18px;color:#a6c6ea}
+#pro-intro .atlas-hero-index {border-color:var(--folio-line);background:#040609}
+#pro-intro .atlas-route {
+  min-height:132px;row-gap:7px;padding:14px 0 14px clamp(24px,3vw,58px);overflow:hidden;
+  color:#edf2fb;transition:color .25s
+}
+#pro-intro .atlas-route:first-child {padding-left:0}
+#pro-intro .atlas-route::before {top:25%;bottom:25%;background:#9dacc63d}
+#pro-intro .atlas-route-label {font-size:clamp(20px,1.55vw,26px);letter-spacing:.015em;line-height:1.4;font-weight:510}
+#pro-intro .atlas-route-meta {font-size:11px;letter-spacing:.09em;gap:12px;line-height:1.3;color:#9baec8}
+#pro-intro .atlas-route-meta b {font-size:12px;letter-spacing:.02em;color:#b8d9ff}
+#pro-intro .atlas-route-arrow {width:19px;height:19px;right:7%;color:#b8cbe3;transform:translateY(-50%)}
+#pro-intro .atlas-route:last-child .atlas-route-arrow{right:1%}
+#pro-intro .folio-drawing {
+  position:absolute;right:16%;width:40%;height:auto;top:50%;transform:translateY(-50%);opacity:.8;
+  transition:opacity .35s,transform .5s cubic-bezier(.21,.8,.35,1)
+}
+#pro-intro .atlas-route:last-child .folio-drawing {right:10%}
+@media(hover:hover){
+  #pro-intro .atlas-cover-film:hover {background:#fff;box-shadow:0 3px 35px -9px #a0cfff7a}
+  #pro-intro .atlas-cover-model:hover{background:#142034;border-color:#afc6de9c}
+  #pro-intro .atlas-route:hover{background:transparent;color:white}
+  #pro-intro .atlas-route:hover .folio-drawing{transform:translateY(-50%) scale(1.08);opacity:1}
+  #pro-intro .atlas-route:hover .atlas-route-arrow{color:#fff;transform:translate(2px,calc(-50% - 2px))}
+}
+@media(max-width:1199px) {
+  .atlas-header #atlas-primary-links{gap:1.5vw}
+  .atlas-header #atlas-primary-links a {font-size:13px}
+  #pro-intro .atlas-route-meta {gap:7px;font-size:10px;letter-spacing:.045em}
+  #pro-intro .folio-drawing{width:33%;right:14%}
+  #pro-intro .atlas-identity h1{font-size:8.1vw}
+  #pro-intro .atlas-signature{font-size:3.15vw}
+  #pro-intro .atlas-hero-inner{min-height:clamp(545px,70vw,calc(100svh - 186px))}
+  #pro-intro .atlas-route{min-height:112px}
+  #pro-intro .wing-study-surface {left:30%}
+  #pro-intro .wing-study-surface img {object-position:15% center}
+}
+@media(max-width:1040px){
+  :root{--folio-inset:5vw;--folio-measure:90vw}
+  .atlas-header .folio-email{padding:0;width:42px;min-height:42px}
+  .atlas-header .folio-email span{display:none}
+  #pro-intro .atlas-route{padding-left:18px}
+  #pro-intro .atlas-route-arrow{right:5%}
+  #pro-intro .atlas-cover-actions :is(a,button){font-size:14px;padding:0 16px}
+}
+@media(max-width:920px){
+  :root{--atlas-fixed:60px}
+  .atlas-header.site-header {gap:16px}
+  .atlas-header .atlas-nav-toggle{order:3;min-width:0;gap:9px;font-size:14px}
+  .atlas-header .folio-email{margin-left:auto;border:0;width:42px;min-height:44px}
+  .folio-email svg{width:19px;height:19px}
+  .atlas-header #atlas-primary-links{gap:0 18px;padding-inline:var(--folio-inset);background:#05080dfc}
+  .atlas-header #atlas-primary-links a{font-size:15px;min-height:51px;padding-inline:8px}
+  .atlas-header #atlas-primary-links a[aria-current=location]::after{bottom:0}
+  #pro-intro .atlas-hero-inner{min-height:550px}
+  #pro-intro .wing-study-surface{left:39%}
+  #pro-intro .atlas-identity h1{font-size:8.7vw}
+  #pro-intro .atlas-signature{font-size:3.65vw}
+  #pro-intro .atlas-theme{font-size:clamp(22px,2.84vw,26px)}
+  #pro-intro .atlas-affiliation{font-size:13px}
+  #pro-intro .folio-drawing{width:27%;right:16%}
+}
+@media(max-width:700px){
+  :root{--folio-inset:6vw;--folio-measure:88vw}
+  .site-header .atlas-brand{gap:9px;font-size:17px}
+  .atlas-brand svg{width:32px;height:26px}
+  #pro-intro .atlas-hero-inner {min-height:0;padding:clamp(43px,10vw,64px) 0 clamp(262px,75vw,410px)}
+  #pro-intro .atlas-hero-copy{max-width:100%}
+  #pro-intro .atlas-affiliation{margin:0 0 18px;font-size:clamp(12px,3.36vw,16px);letter-spacing:.02em}
+  #pro-intro .atlas-affiliation::before{width:22px;margin-right:10px}
+  #pro-intro .atlas-identity{gap:4vw}
+  #pro-intro .atlas-identity h1{font-size:clamp(53px,16.6vw,87px)}
+  #pro-intro .atlas-signature{font-size:clamp(24px,6.8vw,40px);letter-spacing:-.045em}
+  #pro-intro .atlas-theme{font-size:clamp(20px,5.6vw,29px);line-height:1.45;margin-top:21px;font-weight:460}
+  #pro-intro .atlas-cover-actions{gap:11px;margin-top:24px}
+  #pro-intro .atlas-cover-actions :is(a,button){min-height:45px;padding:0 clamp(12px,4vw,22px);font-size:clamp(13px,3.5vw,15px);gap:8px}
+  #pro-intro .atlas-hero-plate {background:radial-gradient(ellipse 90% 32% at 66% 73%,#102544,#060f1e 55%,#000 100%)}
+  #pro-intro .wing-study-surface {
+    inset:auto 0 0;height:clamp(258px,74vw,400px);mask-image:none;-webkit-mask-image:none;
+    --read-y:69%;--ruler-top:5%;--ruler-end:92%
+  }
+  #pro-intro .wing-study-surface img{object-position:34% center}
+  #pro-intro .wing-study-surface{mask-image:linear-gradient(0deg,black 82%,transparent);-webkit-mask-image:linear-gradient(0deg,black 82%,transparent)}
+  #pro-intro .wing-study-grip{width:41px;height:41px}
+  #pro-intro .wing-study-legend{left:0;right:auto;bottom:12px;font-size:12px;gap:7px}
+  #pro-intro .wing-study-legend svg{width:18px}
+  #pro-intro .atlas-route{min-height:89px;padding:10px 0 10px 4.4vw;row-gap:7px}
+  #pro-intro .atlas-route-label{font-size:clamp(15px,3.97vw,19px);letter-spacing:0}
+  #pro-intro .atlas-route-meta{font-size:0;line-height:1;gap:0}
+  #pro-intro .atlas-route-meta b {font-size:12px}
+  #pro-intro .atlas-route-arrow,#pro-intro .atlas-route:last-child .atlas-route-arrow{top:32%;bottom:auto;width:15px;height:15px;left:calc(4.4vw + 27px)}
+  #pro-intro .atlas-route:first-child .atlas-route-arrow{left:27px}
+  #pro-intro .folio-drawing {display:none}
+  #pro-intro .atlas-index-inner{grid-template-columns:1fr 1.18fr .98fr}
+}
+@media(max-width:370px){
+  #pro-intro .atlas-cover-actions :is(a,button){font-size:12.5px;padding:0 12px;gap:6px}
+  #pro-intro .atlas-cover-actions{gap:9px}
+  #pro-intro .atlas-route-arrow{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  #pro-intro .folio-drawing, #pro-intro .wing-study-grip, .atlas-header .folio-email {transition:none}
+}
+@media(forced-colors:active){
+  #pro-intro .wing-study-surface{opacity:.2}
+  #pro-intro :is(.folio-current,.folio-drawing){display:none}
+}

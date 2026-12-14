@@ -1,0 +1,120 @@
+/* A typeset bibliography. All links and native disclosures work without JS. */
+#publications :is(.fp-find,.fp-empty,.output-group) {
+  --fp-blue:#9dcaff;
+  --fp-rule:rgba(177,201,229,.21);
+  --fp-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+#publications :is(.fp-find,.fp-empty,.output-group)[hidden],
+#publications .fp-find [hidden],#publications details.output-group .output-list .output-item[hidden] {display:none!important}
+#publications .fp-find {
+  display:flex;align-items:center;justify-content:space-between;gap:16px 36px;
+  margin:0 0 clamp(22px,2.7vw,40px);color:#c5d1df;
+}
+#publications .fp-field {
+  display:flex;align-items:center;flex:1 1 auto;gap:12px;color:#98adc1;
+  min-width:0;max-width:28rem;border-bottom:1px solid #485564;
+}
+#publications .fp-field:focus-within {color:var(--fp-blue);border-color:currentColor}
+#publications .fp-field svg {flex:none}
+#publications .fp-field input {
+  min-width:0;max-width:100%;width:100%;min-height:46px;padding:0 2px;
+  border:0;outline:0;background:none;border-radius:0;
+  font:inherit;font-size:16px;color:#f0f5fc;caret-color:var(--fp-blue);color-scheme:dark;
+}
+#publications .fp-field input::placeholder {font-size:14px;opacity:1;color:#939fac}
+#publications .fp-options {display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex:none}
+#publications .fp-find button {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;font:inherit;font-size:14px;font-weight:450;cursor:pointer;
+  border:0;padding:0;background:none;border-radius:0;box-shadow:none;color:#bac4d1;
+}
+#publications .fp-find .fp-primary[aria-pressed=false] path {display:none}
+#publications .fp-find button:is(:hover,:focus-visible,[aria-pressed=true]),#publications .fp-find .fp-reset {color:var(--fp-blue)}
+#publications .fp-count {font:13px/1.4 var(--fp-mono);white-space:nowrap;color:#a9b6c3;font-variant-numeric:tabular-nums}
+#publications .fp-empty {border-top:1px solid var(--fp-rule);margin:0;padding-block:40px;font-size:16px;line-height:1.6;color:#bac5cf}
+
+#publications details.output-group:not(:last-of-type) {margin:0 0 clamp(38px,5vw,78px)}
+#publications details.output-group summary {
+  display:flex;align-items:center;gap:18px;min-height:0;cursor:pointer;
+  padding:18px 1px 20px;border-block:1px solid var(--fp-rule);font-size:clamp(21px,1.9vw,29px);
+  line-height:1.4;font-weight:570;letter-spacing:.005em;color:#edf2f9;
+}
+#publications details.output-group summary::before {content:none}
+#publications details.output-group summary::after {
+  content:"";display:block;width:10px;height:10px;margin:0 5px 4px;
+  border:solid var(--fp-blue);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+#publications details.output-group[open] summary::after {transform:rotate(225deg);margin-block:5px 0}
+#publications details.output-group summary:hover {color:var(--fp-blue)}
+#publications details.output-group summary span:last-child {
+  margin-left:auto;color:#b2c2d4;font:14px/1.5 var(--fp-mono);letter-spacing:.01em;
+}
+/* Include the old lead item in the same grid; no oversized featured card. */
+#publications .shell details.output-group .output-list .output-item {
+  display:grid;position:relative;grid-template-columns:clamp(50px,6vw,92px) minmax(0,1fr);
+  align-items:start;gap:clamp(14px,2.55vw,44px);
+  padding:clamp(25px,2.45vw,40px) 0;margin:0;border:0;border-bottom:1px solid var(--fp-rule);
+  border-radius:0;background:none;box-shadow:none;
+}
+#publications .shell details.output-group .output-list .output-item .output-rail {
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:start;
+  padding-top:5px;margin:0;font:13px/1.4 var(--fp-mono);letter-spacing:.04em;
+}
+#publications .shell details.output-group .output-list .output-item .output-rail span {color:var(--fp-blue);font-size:14px;letter-spacing:.03em}
+#publications .shell details.output-group .output-list .output-item .output-rail time {color:#929fad;font-size:13px;letter-spacing:0}
+#publications .output-group .output-list .output-body {min-width:0;padding-right:clamp(110px,11vw,180px)}
+#publications .shell details.output-group .output-list .output-item h3 {
+  max-width:43em;margin:0 0 12px;line-height:1.29;letter-spacing:-.018em;
+  font-family:"Iowan Old Style","Charter","Bitstream Charter",Georgia,"Times New Roman",serif;
+  font-weight:400;font-size:clamp(23px,1.9vw,30px);font-kerning:normal;color:#eef2f7;
+  text-wrap:pretty;overflow-wrap:anywhere;
+}
+#publications .shell details.output-group .output-list .output-item h3 a {text-decoration:none;color:inherit}
+#publications .shell details.output-group .output-list .output-item h3 a:is(:hover,:focus-visible) {color:#b8d8ff}
+#publications .shell details.output-group .output-list .output-item .output-authors,
+#publications .shell details.output-group .output-list .output-item .output-citation {
+  margin:0;line-height:1.58;font-size:clamp(14px,1.03vw,16px);letter-spacing:0;
+  overflow-wrap:anywhere;font-weight:400;color:#9ca9b9;
+}
+#publications .shell details.output-group .output-list .output-item .output-citation {color:#c5cfdb}
+#publications .shell details.output-group .output-list .output-item .output-footer {
+  display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 20px;margin:13px 0 0;
+}
+#publications .output-group .output-badges {display:flex;flex-wrap:wrap;gap:5px 0;min-width:0}
+#publications .shell details.output-group .output-list .output-item .badge {
+  display:inline-flex;align-items:center;background:none;border:0;line-height:1.55;
+  box-shadow:none;border-radius:0;color:#afbbcb;padding:0;font-size:12px;font-weight:450;letter-spacing:.015em;
+}
+#publications .output-group .badge+.badge::before {content:"";height:.9em;margin-inline:11px;border-left:1px solid #46505e}
+#publications .shell details.output-group .output-list .output-item .badge-cas {color:var(--fp-blue)}
+#publications .shell details.output-group .output-list .output-item .badge-status {display:none}
+#publications .shell details.output-group .output-list .output-item .output-link {
+  position:absolute;right:1px;top:calc(clamp(25px,2.45vw,40px) - 6px);
+  display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;
+  padding:2px 0 2px 10px;font-size:14px;letter-spacing:.01em;color:var(--fp-blue);
+  text-decoration:none;background:none;border:0;box-shadow:none;
+}
+#publications .shell details.output-group .output-list .output-item .output-link:is(:hover,:focus-visible) {
+  color:#e3f2ff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+}
+@media(max-width:760px) {
+  #publications .fp-find {display:block;margin-bottom:13px}
+  #publications .fp-field {max-width:none}
+  #publications .fp-options {gap:18px;margin-top:5px;flex-wrap:wrap;row-gap:0}
+  #publications .fp-count {margin-left:auto;font-size:12px}
+  #publications .fp-find button {font-size:13px}
+  #publications details.output-group summary {padding-block:15px;gap:13px}
+  #publications .shell details.output-group .output-list .output-item {display:block;padding-block:21px 24px}
+  #publications .shell details.output-group .output-list .output-item .output-rail {
+    flex-direction:row;align-items:baseline;gap:15px;padding:0;margin-bottom:12px;
+  }
+  #publications .shell details.output-group .output-list .output-item .output-rail span {font-size:13px}
+  #publications .output-group .output-list .output-body {padding-right:0}
+  #publications .shell details.output-group .output-list .output-item h3 {font-size:clamp(21px,4.8vw,25px);line-height:1.29}
+  #publications .shell details.output-group .output-list .output-item .output-link {top:8px;font-size:13px}
+  #publications .output-group .badge+.badge::before {margin-inline:8px}
+}
+@media(forced-colors:active) {
+  #publications .fp-field:focus-within {outline:2px solid Highlight}
+  #publications details.output-group summary::after {border-color:ButtonText}
+}
